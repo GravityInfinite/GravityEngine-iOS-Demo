@@ -1,16 +1,16 @@
 PODS:
-  - GravityEngineSDK (5.0.9)
+  - GravityEngineSDK (5.0.26)
 
 DEPENDENCIES:
-  - GravityEngineSDK
+  - GravityEngineSDK (= 5.0.26)
 
 SPEC REPOS:
   trunk:
     - GravityEngineSDK
 
 SPEC CHECKSUMS:
-  GravityEngineSDK: e7850a74473b5f6247ed39aa33a00dbd06084dbf
+  GravityEngineSDK: fe43b96a423ee0fd6968e9824f21f8f8f99a73ef
 
-PODFILE CHECKSUM: 653079cd9874851cec4be29b3f18f6f989c8a34f
+PODFILE CHECKSUM: 52ee191984d7e4d2351bf06dc76c54a6fdb92048
 
 COCOAPODS: 1.16.2

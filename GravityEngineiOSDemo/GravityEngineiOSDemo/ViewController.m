@@ -83,7 +83,7 @@
 -(void)initializeGravityEngine{
     GravityEngineSDK *instance = [GravityEngineSDK sharedInstanceWithAppid:@"27086495"];
     //初始化
-    [instance initializeGravityEngineWithAsaEnable:YES withClientId:@"" withCaid1:@"" withCaid2:@"" withSyncAttribution:NO withChannel:@"appstore" withSuccessCallback:^(NSDictionary * _Nonnull response) {
+    [instance initializeGravityEngineWithClientId:@"" withCaidInfo:@"" withSyncAttribution:NO withChannel:@"appstore" withSuccessCallback:^(NSDictionary * _Nonnull response) {
        NSLog(@"gravity engine initialize success, response is %@", response);
     } withErrorCallback:^(NSError * _Nonnull error) {
        NSLog(@"gravity engine initialize failed, and error is %@", error);
@@ -97,7 +97,7 @@
     GravityEngineSDK *instance = [GravityEngineSDK sharedInstanceWithAppid:@"27086495"];
     if([functionName isEqualToString:FUNCTION_INITIALIZE]){
         //注册turbo平台账号，只调用一次即可
-        [instance initializeGravityEngineWithAsaEnable:YES withClientId:@"" withCaid1:@"" withCaid2:@"" withSyncAttribution:NO withChannel:@"appstore" withSuccessCallback:^(NSDictionary * _Nonnull response) {
+        [instance initializeGravityEngineWithClientId:@"" withCaidInfo:@"" withSyncAttribution:NO withChannel:@"appstore" withSuccessCallback:^(NSDictionary * _Nonnull response) {
            NSLog(@"gravity engine initialize success, response is %@", response);
         } withErrorCallback:^(NSError * _Nonnull error) {
            NSLog(@"gravity engine initialize failed, and error is %@", error);

@@ -12,9 +12,11 @@ FOUNDATION_EXTERN NSString *const VERSION;
 @property (nonatomic, copy) NSString *uniqueId;
 @property (nonatomic, copy) NSString *deviceId;
 @property (nonatomic, copy) NSString *appVersion;
+@property (nonatomic, assign) int buildVersionCode;
 @property (nonatomic, readonly) BOOL isFirstOpen;
 @property (nonatomic, copy) NSString *libName;
 @property (nonatomic, copy) NSString *libVersion;
+@property (nonatomic, copy) NSString *paId;
 
 + (NSString *)libVersion;
 + (NSString*)bundleId;
@@ -34,6 +36,9 @@ FOUNDATION_EXTERN NSString *const VERSION;
 
 - (NSString*)ge_iphoneType;
 - (NSString*)getIdentifier;
+
++ (NSString *)getMacDeviceId;
++ (NSString *)getMacAddress;
 @end
 
 NS_ASSUME_NONNULL_END

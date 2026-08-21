@@ -5,6 +5,6 @@ target 'GravityEngineiOSDemo' do
   # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
 
-  pod 'GravityEngineSDK'
+  pod 'GravityEngineSDK', '5.0.26'
 
 end

@@ -76,7 +76,7 @@ typedef NS_OPTIONS(NSInteger, GESSLPinningMode) {
 /**
  Custom HTTPS Authentication
 */
-typedef NSURLSessionAuthChallengeDisposition (^TDURLSessionDidReceiveAuthenticationChallengeBlock)(NSURLSession *_Nullable session, NSURLAuthenticationChallenge *_Nullable challenge, NSURLCredential *_Nullable __autoreleasing *_Nullable credential);
+typedef NSURLSessionAuthChallengeDisposition (^GEURLSessionDidReceiveAuthenticationChallengeBlock)(NSURLSession *_Nullable session, NSURLAuthenticationChallenge *_Nullable challenge, NSURLCredential *_Nullable __autoreleasing *_Nullable credential);
 
 
 
@@ -198,4 +198,25 @@ typedef NS_ENUM(NSInteger, GETrackStatus) {
     GETrackStatusSaveOnly,
     /// reset normal
     GETrackStatusNormal
+};
+
+
+typedef NS_ENUM(NSInteger, GEDryRunEventEmptyType) {
+    ///没开启演练模式
+    GEDryRunEventEmptyTypeNotEnable,
+    /// 不在回传窗口期
+    GEDryRunEventEmptyTypeNoInPostbackWindow,
+    /// 扣量不回传
+    GEDryRunEventEmptyTypeSkip
+};
+
+typedef NS_ENUM(NSInteger, GEDeviceInfoType) {
+    GEDeviceInfoType_DeviceId,
+    GEDeviceInfoType_DeviceId1,
+    GEDeviceInfoType_DeviceId2,
+    GEDeviceInfoType_ClientId,
+    GEDeviceInfoType_Idfa,
+    GEDeviceInfoType_Idfv,
+    GEDeviceInfoType_SdkVersion,
+    GEDeviceInfoType_SdkName,
 };

@@ -76,6 +76,13 @@ typedef void (^CallbackWithSuccess)(NSDictionary *response);
 
 typedef void (^CallbackWithError)(NSError * error);
 
+@protocol GravityDryRunEventDelegate <NSObject>
+-(void)onFailed:(NSString *)errorMsg;
+-(void)onEmpty:(GEDryRunEventEmptyType)emptyType;
+-(void)onTrackPay:(NSString *)mediaType payAmount:(int)amount traceId:(NSString*)traceId otherParams:(NSDictionary*)otherParams;
+-(void)onTrackKeyActive:(NSString *)mediaType traceId:(NSString*)traceId otherParams:(NSDictionary*)otherParams;
+@end
+
 @interface GravityEngineSDK : NSObject
 
 #pragma mark - Tracking
@@ -116,27 +123,39 @@ typedef void (^CallbackWithError)(NSError * error);
 + (GravityEngineSDK *)startWithAppId:(NSString *)appId withUrl:(NSString *)url withConfig:(nullable GEConfig *)config;
 
 
-#pragma mark - Other API
+#pragma mark - Other API Old
 /**
  register GravityEngine
  */
-- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withAsaEnable:(bool)enableAsa withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaid1:(NSString *)caid1_md5 withCaid2:(NSString *)caid2_md5 withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+- (void)initializeGravityEngineWithClientId:(NSString *)client_id withCaid1:(NSString *)caid1_md5 withCaid2:(NSString *)caid2_md5 withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withAdData:(NSDictionary *)adData withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback __attribute__((deprecated("方法即将弃用,使用新方法initializeGravityEngineWithAsaEnable:withClientId:withCaidInfo:withSyncAttribution:withChannel:withSuccessCallback:withErrorCallback:")));
 
-- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withAsaEnable:(bool)enableAsa withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaid1:(NSString *)caid1_md5 withCaid2:(NSString *)caid2_md5 withSyncAttribution:(bool)syncAttribution withCreateTime:(long)createTimestamp withCompany:(NSString *)company withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+#pragma mark - Other API
 
-- (void)initializeGravityEngineWithAsaEnable:(bool)enableAsa withClientId:(NSString *)client_id withCaid1:(NSString *)caid1_md5 withCaid2:(NSString *)caid2_md5 withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+
+- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withAdData:(NSDictionary *)adData withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+
+
+- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withCreateTime:(long)createTimestamp withCompany:(NSString *)company withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+
+- (void)initializeGravityEngineWithClientId:(NSString *) clientId withUserName:(NSString *)userName withVersion:(int)version withIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withCreateTime:(long)createTimestamp withCompany:(NSString *)company withChannel:(NSString *)channel withAdData:(NSDictionary *)adData withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+
+- (void)initializeGravityEngineWithClientId:(NSString *)client_id withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
+
+- (void)initializeGravityEngineWithClientId:(NSString *)client_id withCaidInfo:(NSString *)caid_info withSyncAttribution:(bool)syncAttribution withChannel:(NSString *)channel withAdData:(NSDictionary *)adData withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
 
 - (void)queryUserInfoWithSuccessCallback:(void(^)(NSDictionary* _Nonnull data))successCallback withErrorCallback:(CallbackWithError)errorCallback;
 
-- (void)resetClientID:(NSString *) newClientID withSuccessCallback:(CallbackWithSuccess)successCallback withErrorCallback:(CallbackWithError)errorCallback;
-
 - (void)uploadDeviceInfoWithIdfa:(NSString *) idfa withIdfv:(NSString *)idfv withCaid1:(NSString *)caid1_md5 withCaid2:(NSString *)caid2_md5;
+
+
+-(void)updateUserInfo:(NSDictionary *)dataInfo;
 
 /**
  * 上报业务注册事件
  *
  */
-- (void)trackRegisterEvent;
+- (NSString*)trackRegisterEvent;
 
 /**
  * 上报付费事件
@@ -147,7 +166,7 @@ typedef void (^CallbackWithError)(NSError * error);
  * @param payReason  付费原因 例如：购买钻石、办理月卡
  * @param payMethod  付费方式 例如：支付宝、微信、银联等
  */
-- (void)trackPayEventWithAmount:(int)payAmount withPayType:(NSString *)payType withOrderId:(NSString *)orderId withPayReason:(NSString *)payReason withPayMethod:(NSString *)payMethod;
+- (NSString*)trackPayEventWithAmount:(int)payAmount withPayType:(NSString *)payType withOrderId:(NSString *)orderId withPayReason:(NSString *)payReason withPayMethod:(NSString *)payMethod;
 
 /**
  * 上报提现事件
@@ -158,7 +177,7 @@ typedef void (^CallbackWithError)(NSError * error);
  * @param payReason  提现原因 例如：用户首次提现、用户抽奖提现
  * @param payMethod  提现支付方式 例如：支付宝、微信、银联等
  */
-- (void)trackWithdrawEvent:(int)payAmount withPayType:(NSString *)payType withOrderId:(NSString *)orderId withPayReason:(NSString *)payReason withPayMethod:(NSString *)payMethod;
+- (NSString*)trackWithdrawEvent:(int)payAmount withPayType:(NSString *)payType withOrderId:(NSString *)orderId withPayReason:(NSString *)payReason withPayMethod:(NSString *)payMethod;
 
 /**
  * 上报广告事件
@@ -172,17 +191,17 @@ typedef void (^CallbackWithError)(NSError * error);
  * @param duration      广告播放时长（单位为秒）
  * @param isPlayOver    广告是否播放完毕
  */
-- (void)trackAdLoadEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType;
+- (NSString *)trackAdLoadEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType;
 
-- (void)trackAdShowEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
+- (NSString *)trackAdShowEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
 
-- (void)trackAdSkipEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
+- (NSString *)trackAdSkipEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
 
-- (void)trackAdClickEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
+- (NSString *)trackAdClickEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
 
-- (void)trackAdPlayStartEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
+- (NSString *)trackAdPlayStartEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm;
 
-- (void)trackAdPlayEndEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm withDruation:(NSNumber *)duration withIsPlayOver:(BOOL)isPlayOver;
+- (NSString *)trackAdPlayEndEventWithUninType:(NSString *)adUnionType withPlacementId:(NSString *)adPlacementId withSourceId:(NSString *)adSourceId withAdType:(NSString *)adType withAdnType:(NSString *)adAdnType withEcpm:(NSNumber *)ecpm withDruation:(NSNumber *)duration withIsPlayOver:(BOOL)isPlayOver;
 
 
 /**
@@ -200,7 +219,7 @@ typedef void (^CallbackWithError)(NSError * error);
 
  @param event         event name
  */
-- (void)track:(NSString *)event;
+- (NSString*)track:(NSString *)event;
 
 
 /**
@@ -209,7 +228,7 @@ typedef void (^CallbackWithError)(NSError * error);
  @param event         event name
  @param propertieDict event properties
  */
-- (void)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict;
+- (NSString*)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict;
 
 /**
  Track Events
@@ -218,7 +237,7 @@ typedef void (^CallbackWithError)(NSError * error);
  @param propertieDict event properties
  @param time          event trigger time
  */
-- (void)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict time:(NSDate *)time __attribute__((deprecated("please use track:properties:time:timeZone: method")));
+- (NSString*)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict time:(NSDate *)time __attribute__((deprecated("please use track:properties:time:timeZone: method")));
 
 /**
  Track Events
@@ -228,14 +247,14 @@ typedef void (^CallbackWithError)(NSError * error);
   @param time event trigger time
   @param timeZone event trigger time time zone
   */
-- (void)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict time:(NSDate *)time timeZone:(NSTimeZone *)timeZone;
+- (NSString*)track:(NSString *)event properties:(nullable NSDictionary *)propertieDict time:(NSDate *)time timeZone:(NSTimeZone *)timeZone;
 
 /**
  Track Events
  
   @param eventModel event Model
   */
-- (void)trackWithEventModel:(GEEventModel *)eventModel;
+- (NSString*)trackWithEventModel:(GEEventModel *)eventModel;
 
 /**
  Get the events collected in the App Extension and report them
@@ -523,8 +542,6 @@ typedef void (^CallbackWithError)(NSError * error);
  */
 - (void)setNetworkType:(GravityEngineNetworkType)type;
 
-#if TARGET_OS_IOS
-
 /**
  Enable Auto-Tracking
 
@@ -572,7 +589,6 @@ typedef void (^CallbackWithError)(NSError * error);
  */
 - (void)ignoreViewType:(Class)aClass;
 
-#endif
 
 //MARK: -
 
@@ -584,18 +600,13 @@ typedef void (^CallbackWithError)(NSError * error);
 - (NSString *)getCurrentClientId;
 
 /**
- H5 is connected with the native APP SDK and used in conjunction with the addWebViewUserAgent interface
+ H5 is connected with the native APP SDK
 
  @param webView webView
  @param request NSURLRequest request
  @return YES：Process this request NO: This request has not been processed
  */
 - (BOOL)showUpWebView:(id)webView WithRequest:(NSURLRequest *)request;
-
-/**
- When connecting data with H5, you need to call this interface to configure UserAgent
- */
-//- (void)addWebViewUserAgent;
 
 /**
  Set Log level
@@ -634,6 +645,9 @@ typedef void (^CallbackWithError)(NSError * error);
 
 + (nullable NSString *)getLocalRegion;
 
+-(void)dryRunEventWithCallback:(NSString *)traceId otherParams:(NSDictionary*)otherParams callback:(id<GravityDryRunEventDelegate>)callback;
+
+-(void)getDeviceInfo:(GEDeviceInfoType)type callback:(void(^)(NSString * deviceInfo))completion;
 @end
 
 NS_ASSUME_NONNULL_END

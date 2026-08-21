@@ -23,6 +23,9 @@ variant_for_slice()
   "GravityEngineSDK.xcframework/ios-arm64_x86_64-simulator")
     echo "simulator"
     ;;
+  "GravityEngineSDK.xcframework/macos-arm64_x86_64")
+    echo ""
+    ;;
   esac
 }
 
@@ -33,6 +36,9 @@ archs_for_slice()
     echo "arm64"
     ;;
   "GravityEngineSDK.xcframework/ios-arm64_x86_64-simulator")
+    echo "arm64 x86_64"
+    ;;
+  "GravityEngineSDK.xcframework/macos-arm64_x86_64")
     echo "arm64 x86_64"
     ;;
   esac
