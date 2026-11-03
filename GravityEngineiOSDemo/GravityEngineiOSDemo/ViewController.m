@@ -39,6 +39,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    [GravityEngineSDK setLogLevel:GELoggingLevelDebug];
     [self.functionTableView registerClass:[UITableViewCell class] forCellReuseIdentifier:@"function_cell"];
     self.functionTitles = @[@"init",@"track",@"user",@"properties",@"flush"];
     self.functionDatas = @[
@@ -64,7 +65,7 @@
     GEConfig *config = [GEConfig new];
     config.appid = @"27086495";
     config.accessToken = @"C7GkLEgnRqiMnpvguAsoYemxkKoea3wt";
-    config.debugMode = GravityEngineDebugOn;
+//    config.debugMode = GravityEngineDebugOn;
     [GravityEngineSDK startWithConfig:config];
     GravityEngineSDK *instance = [GravityEngineSDK sharedInstanceWithAppid:@"27086495"];
     // 开启自动采集
